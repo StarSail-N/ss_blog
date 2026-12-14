@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>后台登录 · 个人博客 UI 设计稿</title>
+<link rel="stylesheet" href="css/design.css">
+<style>
+  /* 居中单卡片登录 */
+  .auth-page { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:40px 20px; position:relative; overflow:hidden; }
+  .auth-page::before, .auth-page::after { content:''; position:absolute; border-radius:50%; filter:blur(2px); pointer-events:none; }
+  .auth-page::before { width:360px; height:360px; background:var(--brand-100); opacity:.5; top:-120px; left:-120px; }
+  .auth-page::after { width:280px; height:280px; background:#fde68a; opacity:.25; bottom:-100px; right:-80px; }
+  .auth-card {
+    width:420px; max-width:100%; position:relative; z-index:1;
+    background:var(--c-glass); backdrop-filter:blur(var(--glass-blur)); -webkit-backdrop-filter:blur(var(--glass-blur));
+    border:1px solid var(--glass-border);
+    border-radius:var(--r-capsule); box-shadow:var(--shadow-capsule);
+    padding:40px 40px 36px;
+  }
+  .auth-brand { display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:28px; }
+  .auth-brand .brand-mark { width:40px; height:40px; font-size:20px; }
+  .auth-brand span { font-weight:800; font-size:var(--fs-md); }
+  .auth-head { text-align:center; margin-bottom:28px; }
+  .auth-head h1 { font-size:26px; font-weight:800; letter-spacing:-.02em; }
+  .auth-head p { color:var(--c-muted); font-size:var(--fs-sm); margin-top:6px; }
+  .field { margin-bottom:16px; }
+  .field label { display:block; font-size:var(--fs-sm); font-weight:600; margin-bottom:8px; }
+  .input-wrap { position:relative; }
+  .input-wrap .ico { position:absolute; left:13px; top:50%; transform:translateY(-50%); color:var(--ink-400); font-size:13px; }
+  .input-wrap input { width:100%; padding:12px 14px 12px 38px; border:1px solid var(--ink-200); border-radius:var(--r-md); font-size:var(--fs-sm); }
+  .input-wrap input:focus { outline:none; border-color:var(--brand-400); box-shadow:0 0 0 3px var(--brand-50); }
+  .auth-meta { display:flex; justify-content:space-between; align-items:center; margin:6px 0 22px; font-size:var(--fs-sm); }
+  .auth-meta label { display:flex; align-items:center; gap:7px; color:var(--c-muted); cursor:pointer; }
+  .auth-meta a { color:var(--c-brand); font-size:var(--fs-xs); }
+  .auth-card .btn-primary { width:100%; padding:13px; border-radius:var(--r-md); }
+  .auth-foot { text-align:center; color:var(--ink-400); font-size:var(--fs-xs); margin-top:22px; padding-top:18px; border-top:1px solid var(--c-border); }
+  @media(max-width:480px){ .auth-card { padding:32px 24px; } }
+</style>
+</head>
+<body>
+
+<main class="auth-page">
+  <div class="auth-card">
+    <a class="auth-brand" href="index.html"><span class="brand-mark">M</span><span>墨记 · Blog</span></a>
+    <div class="auth-head">
+      <h1>欢迎回来</h1>
+      <p>登录后管理文章、资源与站点设置</p>
+    </div>
+    <form action="#" onsubmit="return false">
+      <div class="field">
+        <label>用户名</label>
+        <div class="input-wrap"><span class="ico">@</span><input type="text" placeholder="请输入管理员用户名" autocomplete="username"></div>
+      </div>
+      <div class="field">
+        <label>密码</label>
+        <div class="input-wrap"><span class="ico">✦</span><input type="password" placeholder="请输入密码" autocomplete="current-password"></div>
+      </div>
+      <div class="auth-meta">
+        <label><input type="checkbox"> 记住登录状态</label>
+        <a href="#">忘记密码？</a>
+      </div>
+      <button class="btn btn-primary" type="submit">登 录</button>
+    </form>
+    <div class="auth-foot">JWT 无状态鉴权 · 密码 BCrypt 加密存储</div>
+  </div>
+</main>
+
+</body>
+</html>

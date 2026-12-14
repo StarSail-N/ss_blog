@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>资源管理 · 个人博客 UI 设计稿</title>
+<link rel="stylesheet" href="css/design.css">
+</head>
+<body class="admin-page">
+
+<div class="admin-shell">
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">M</span> 墨记 · Blog <span class="muted" style="font-size:var(--fs-xs);font-weight:400">管理后台</span></a>
+    <nav class="nav-links"></nav>
+    <div class="nav-actions">
+      <span class="muted" style="font-size:var(--fs-sm)">管理员：墨白</span>
+      <a class="btn btn-outline btn-sm" href="index.html">返回前台</a>
+      <a class="btn btn-ghost btn-sm" href="login.html">退出</a>
+    </div>
+  </div>
+</header>
+
+<div class="admin-body">
+  <aside class="admin-side">
+    <div class="side-group">概览</div>
+    <a href="admin.html">仪表盘</a>
+    <div class="side-group">内容管理</div>
+    <a href="article-manage.html">文章管理</a>
+    <a href="category-manage.html">分类与标签</a>
+    <a href="resource-manage.html" class="active">资源管理</a>
+    
+    <div class="side-group">站点管理</div>
+    <a href="site-content.html">站点内容</a>
+    <a href="theme-settings.html">主题设置</a>
+    <div class="side-group">系统</div>
+    <a href="site-config.html">站点配置</a>
+    <a href="access-stats.html">访问统计</a>
+  </aside>
+
+  <div class="admin-main">
+    <div class="admin-top">
+      <div><h1>资源管理</h1><p class="muted" style="font-size:var(--fs-sm)">共 126 份资源 · 上传与管理分享文件</p></div>
+      <div class="top-actions"><a class="btn btn-primary btn-sm" href="#">+ 上传资源</a></div>
+    </div>
+
+    <div class="stat-grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="stat-card"><div class="s-label">资源总数</div><div class="s-value">126</div></div>
+      <div class="stat-card"><div class="s-label">总下载量</div><div class="s-value">8.6k</div></div>
+      <div class="stat-card"><div class="s-label">占用空间</div><div class="s-value">1.2 GB</div></div>
+    </div>
+
+    <div class="admin-filter">
+      <input type="text" placeholder="搜索资源名称…">
+      <select><option>全部分类</option><option>开发工具</option><option>电子书籍</option><option>代码模板</option></select>
+      <span class="grow"></span>
+      <button class="btn btn-outline btn-sm">筛选</button>
+    </div>
+
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>资源名称</th><th>分类</th><th>类型/大小</th><th>下载量</th><th>上传时间</th><th>操作</th></tr></thead>
+        <tbody>
+          <tr><td>Spring Boot 项目脚手架</td><td>开发工具</td><td>ZIP · 2.4 MB</td><td>1,204</td><td>2099-12-01</td><td><div class="op"><a href="resources.html" target="_blank">查看</a><a href="#">编辑</a><a class="danger" href="#">删除</a></div></td></tr>
+          <tr><td>Effective Java 中文笔记</td><td>电子书籍</td><td>PDF · 5.8 MB</td><td>986</td><td>2099-11-28</td><td><div class="op"><a href="resources.html" target="_blank">查看</a><a href="#">编辑</a><a class="danger" href="#">删除</a></div></td></tr>
+          <tr><td>Vue3 后台管理模板</td><td>代码模板</td><td>ZIP · 8.1 MB</td><td>2,310</td><td>2099-11-25</td><td><div class="op"><a href="resources.html" target="_blank">查看</a><a href="#">编辑</a><a class="danger" href="#">删除</a></div></td></tr>
+          <tr><td>MySQL 优化速查手册</td><td>电子书籍</td><td>PDF · 1.2 MB</td><td>756</td><td>2099-11-20</td><td><div class="op"><a href="resources.html" target="_blank">查看</a><a href="#">编辑</a><a class="danger" href="#">删除</a></div></td></tr>
+          <tr><td>程序员插画素材包</td><td>设计素材</td><td>ZIP · 3.6 MB</td><td>542</td><td>2099-11-15</td><td><div class="op"><a href="resources.html" target="_blank">查看</a><a href="#">编辑</a><a class="danger" href="#">删除</a></div></td></tr>
+        </tbody>
+      </table>
+      <div class="table-foot">
+        <span>显示 1-5 条，共 126 条</span>
+        <div class="pagination" style="padding:0">
+          <div class="page-btn">‹</div><div class="page-btn active">1</div><div class="page-btn">2</div><div class="page-btn">3</div><div class="page-btn">›</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+</body>
+</html>

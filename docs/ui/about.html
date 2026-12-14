@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于我 · 个人博客 UI 设计稿</title>
+<link rel="stylesheet" href="css/design.css">
+<style>
+  .about-section h2 { font-size:var(--fs-lg); margin:28px 0 14px; }
+  .about-section p { color:var(--ink-600); margin-bottom:12px; }
+  .timeline { border-left:2px solid var(--brand-100); margin-left:10px; padding-left:24px; }
+  .tl-item { position:relative; margin-bottom:22px; }
+  .tl-item::before { content:''; position:absolute; left:-31px; top:6px; width:12px; height:12px; border-radius:50%; background:var(--c-brand); border:3px solid white; box-shadow:0 0 0 2px var(--brand-200); }
+  .tl-item .tl-year { font-size:var(--fs-xs); color:var(--c-brand); font-weight:700; }
+  .tl-item h4 { font-size:var(--fs-sm); margin:2px 0; }
+  .contact-list { display:flex; flex-direction:column; gap:10px; margin-top:18px; }
+  .contact-link { display:flex; align-items:center; gap:12px; padding:11px 14px; background:var(--ink-50); border:1px solid var(--c-border); border-radius:var(--r-md); font-size:var(--fs-sm); color:var(--ink-600); transition:.2s; }
+  .contact-link:hover { background:var(--brand-50); color:var(--c-brand); border-color:var(--brand-200); }
+  .contact-link .ci { width:28px; height:28px; border-radius:50%; flex-shrink:0; background:var(--brand-100); color:var(--brand-700); display:grid; place-items:center; font-size:11px; font-weight:800; }
+  .about-divider { height:1px; background:var(--c-border); margin:20px 0 18px; }
+  .projects-title { font-size:var(--fs-xs); letter-spacing:.1em; color:var(--ink-400); font-weight:700; margin-bottom:12px; }
+  .project-item { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:var(--r-md); transition:.2s; }
+  .project-item:hover { background:var(--brand-50); }
+  .project-item .pj-ico { width:28px; height:28px; border-radius:8px; flex-shrink:0; background:var(--brand-100); color:var(--brand-700); display:grid; place-items:center; font-size:12px; font-weight:800; }
+  .project-item .pj-info { min-width:0; flex:1; }
+  .project-item .pj-name { font-size:var(--fs-sm); font-weight:600; color:var(--ink-800); }
+  .project-item .pj-url { font-size:var(--fs-xs); color:var(--c-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .about-cta { display:flex; justify-content:center; padding:28px 48px 40px; border-top:1px solid var(--c-border); margin-top:8px; }
+</style>
+</head>
+<body>
+
+
+<header class="navbar home-nav">
+  <div class="container navbar-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">M</span> 墨记 · Blog</a>
+    <nav class="nav-links">
+      <a class="nav-link" href="index.html">首页</a>
+      <a class="nav-link" href="article-list.html">文章</a>
+      <a class="nav-link" href="resources.html">资源</a>
+      <a class="nav-link" href="categories.html">分类</a>
+      <a class="nav-link active" href="about.html">关于</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm btn-login" href="login.html">登录</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="container">
+  <section class="capsule inner-capsule">
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-avatar">墨</div>
+        <h2 style="font-size:var(--fs-lg)">墨白</h2>
+        <p class="muted" style="font-size:var(--fs-sm);margin:6px 0 18px">全栈开发工程师 · 技术写作者</p>
+        <p style="font-size:var(--fs-sm);color:var(--ink-600)">热爱编码，也热爱用文字记录。相信分享是最好的学习方式。</p>
+        <div class="contact-list">
+          <a class="contact-link" href="https://github.com/mobai" target="_blank" rel="noopener"><span class="ci">GH</span> github.com/mobai</a>
+          <a class="contact-link" href="mailto:mobai@example.com"><span class="ci">@</span> mobai@example.com</a>
+          <a class="contact-link" href="#"><span class="ci">微</span> mobai_dev</a>
+        </div>
+
+        <!-- 横线 + 我的项目（占位，后续替换真实项目与地址） -->
+        <div class="about-divider"></div>
+        <div class="projects-title">我的项目 / PROJECTS</div>
+        <a class="project-item" href="#" target="_blank" rel="noopener">
+          <span class="pj-ico">P1</span>
+          <span class="pj-info"><span class="pj-name">项目名称</span><span class="pj-url" style="display:block">https://example.com/project-1</span></span>
+        </a>
+        <a class="project-item" href="#" target="_blank" rel="noopener">
+          <span class="pj-ico">P2</span>
+          <span class="pj-info"><span class="pj-name">项目名称</span><span class="pj-url" style="display:block">https://example.com/project-2</span></span>
+        </a>
+      </div>
+
+      <div class="about-section">
+        <div class="eyebrow">About Me</div>
+        <h2 style="margin-top:8px">你好，很高兴认识你</h2>
+        <p>我是一名有多年经验的全栈开发工程师，主要使用 Java 与 Vue 技术栈。日常工作涉及后端服务设计、前端工程化以及系统架构演进。</p>
+        <p>这个博客是我技术沉淀的自留地。在这里我会分享实战经验、踩坑记录，也会整理一些好用的资源与工具。如果其中某一篇文章恰好帮到了你，那便是它最大的价值。</p>
+
+        <h2>技能栈</h2>
+        <div class="skill-grid">
+          <div class="skill-item"><div class="s-name">Java / Spring Boot</div><div class="bar"><i style="width:92%"></i></div></div>
+          <div class="skill-item"><div class="s-name">Vue3 / Vite</div><div class="bar"><i style="width:88%"></i></div></div>
+          <div class="skill-item"><div class="s-name">MySQL / Redis</div><div class="bar"><i style="width:85%"></i></div></div>
+          <div class="skill-item"><div class="s-name">Docker / Nginx</div><div class="bar"><i style="width:78%"></i></div></div>
+        </div>
+
+        <h2>成长时间线</h2>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-year">2099</div><h4>开始独立开发个人项目</h4><p class="muted" style="font-size:var(--fs-sm)">从想法到上线，全流程自主实践</p></div>
+          <div class="tl-item"><div class="tl-year">2098</div><h4>深耕全栈技术栈</h4><p class="muted" style="font-size:var(--fs-sm)">系统学习 Spring 生态与前端工程化</p></div>
+          <div class="tl-item"><div class="tl-year">2097</div><h4>写下第一篇技术博客</h4><p class="muted" style="font-size:var(--fs-sm)">从此踏上输出倒逼输入之路</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 胶囊底部：联系我 -->
+    <div class="about-cta">
+      <a class="btn btn-primary" href="#">联系我</a>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="footer home-footer">
+  <div class="footer-bottom">© 2026 墨记 · Blog　|　由 Vue3 + Spring Boot 驱动</div>
+</footer>
+
+</body>
+</html>

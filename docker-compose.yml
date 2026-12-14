@@ -1,0 +1,70 @@
+# 开发环境中间件编排：只起 MySQL / Redis / Elasticsearch，应用本身在 IDE 里跑
+version: "3.8"
+
+services:
+  # ---------------- MySQL 8 ----------------
+  mysql:
+    image: mysql:8.0
+    container_name: blog-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: 07248790        # 仅本地开发，生产必须换
+      MYSQL_DATABASE: blog                   # 启动时自动建库
+      TZ: Asia/Shanghai
+    command:
+      # 统一字符集与时区；lower_case_table_names 必须在初始化时指定
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+      - --default-time-zone=+08:00
+      - --default-authentication-plugin=mysql_native_password
+    ports:
+      - "3306:3306"                          # 宿主机也能用 Navicat 连
+    volumes:
+      - F:/Application_Data/Docker_Data/MySQL/MySQL8/data:/var/lib/mysql
+      # 首次启动自动执行建表与种子数据（文件按名称顺序执行）
+      - ./db/migration:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p07248790"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # ---------------- Redis 7 ----------------
+  redis:
+    image: redis:7-alpine
+    container_name: blog-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes   # 开 AOF，重启不丢计数
+    ports:
+      - "6379:6379"
+    volumes:
+      - F:/Application_Data/Docker_Data/Redis/Redis7/Data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  # ---------------- Elasticsearch 8 ----------------
+  elasticsearch:
+    image: elasticsearch:8.11.0
+    container_name: blog-es
+    restart: unless-stopped
+    environment:
+      - discovery.type=single-node          # 单节点，免去集群发现
+      - xpack.security.enabled=false        # 内网开发关闭认证，省去证书麻烦
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m      # 小内存机器必须限制，否则吃 2G
+    ports:
+      - "9200:9200"
+    volumes:
+      - F:/Application_Data/Docker_Data/Elasticsearch/ES8/data:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9200 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mysql-data:
+  redis-data:
+  es-data:

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文章管理 · 个人博客 UI 设计稿</title>
+<link rel="stylesheet" href="css/design.css">
+</head>
+<body class="admin-page">
+
+<div class="admin-shell">
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">M</span> 墨记 · Blog <span class="muted" style="font-size:var(--fs-xs);font-weight:400">管理后台</span></a>
+    <nav class="nav-links"></nav>
+    <div class="nav-actions">
+      <span class="muted" style="font-size:var(--fs-sm)">管理员：墨白</span>
+      <a class="btn btn-outline btn-sm" href="index.html">返回前台</a>
+      <a class="btn btn-ghost btn-sm" href="login.html">退出</a>
+    </div>
+  </div>
+</header>
+
+<div class="admin-body">
+  <aside class="admin-side">
+    <div class="side-group">概览</div>
+    <a href="admin.html">仪表盘</a>
+    <div class="side-group">内容管理</div>
+    <a href="article-manage.html" class="active">文章管理</a>
+    <a href="category-manage.html">分类与标签</a>
+    <a href="resource-manage.html">资源管理</a>
+    
+    <div class="side-group">站点管理</div>
+    <a href="site-content.html">站点内容</a>
+    <a href="theme-settings.html">主题设置</a>
+    <div class="side-group">系统</div>
+    <a href="site-config.html">站点配置</a>
+    <a href="access-stats.html">访问统计</a>
+  </aside>
+
+  <div class="admin-main">
+    <div class="admin-top">
+      <div><h1>文章管理</h1><p class="muted" style="font-size:var(--fs-sm)">共 48 篇文章 · 管理发布状态与内容</p></div>
+      <div class="top-actions"><a class="btn btn-primary btn-sm" href="#">+ 写文章</a></div>
+    </div>
+
+    <div class="admin-filter">
+      <input type="text" placeholder="搜索文章标题…">
+      <select><option>全部分类</option><option>后端开发</option><option>前端开发</option><option>数据库</option></select>
+      <select><option>全部状态</option><option>已发布</option><option>草稿</option><option>已下架</option></select>
+      <span class="grow"></span>
+      <button class="btn btn-outline btn-sm">筛选</button>
+    </div>
+
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>标题</th><th>分类</th><th>状态</th><th>浏览量</th><th>发布时间</th><th>操作</th></tr></thead>
+        <tbody>
+          <tr><td>Spring Boot 3 实战：从零构建 RESTful API</td><td>后端开发</td><td><span class="status-badge ok">已发布</span></td><td>1,204</td><td>2099-12-10</td><td><div class="op"><a href="#">编辑</a><a href="article-detail.html" target="_blank">查看</a><a class="danger" href="#">删除</a></div></td></tr>
+          <tr><td>Vue3 + Vite 工程化最佳实践</td><td>前端开发</td><td><span class="status-badge ok">已发布</span></td><td>986</td><td>2099-12-06</td><td><div class="op"><a href="#">编辑</a><a href="article-detail.html" target="_blank">查看</a><a class="danger" href="#">删除</a></div></td></tr>
+          <tr><td>MySQL 索引设计与慢查询优化实战</td><td>数据库</td><td><span class="status-badge warn">草稿</span></td><td>0</td><td>—</td><td><div class="op"><a href="#">编辑</a><a href="#">发布</a><a class="danger" href="#">删除</a></div></td></tr>
+          <tr><td>Docker + Nginx 一人服务器部署指南</td><td>DevOps</td><td><span class="status-badge ok">已发布</span></td><td>876</td><td>2099-11-20</td><td><div class="op"><a href="#">编辑</a><a href="article-detail.html" target="_blank">查看</a><a class="danger" href="#">删除</a></div></td></tr>
+          <tr><td>写博客三年，我学到了什么</td><td>随笔思考</td><td><span class="status-badge info">已下架</span></td><td>1,520</td><td>2099-11-28</td><td><div class="op"><a href="#">编辑</a><a href="#">上架</a><a class="danger" href="#">删除</a></div></td></tr>
+        </tbody>
+      </table>
+      <div class="table-foot">
+        <span>显示 1-5 条，共 48 条</span>
+        <div class="pagination" style="padding:0">
+          <div class="page-btn">‹</div><div class="page-btn active">1</div><div class="page-btn">2</div><div class="page-btn">3</div><div class="page-btn">›</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+</body>
+</html>

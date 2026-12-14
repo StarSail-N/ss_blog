@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>访问统计 · 个人博客 UI 设计稿</title>
+<link rel="stylesheet" href="css/design.css">
+<style>
+  .chart-box { background:var(--c-glass); backdrop-filter:blur(var(--glass-blur)); -webkit-backdrop-filter:blur(var(--glass-blur)); border:1px solid var(--glass-border); border-radius:var(--r-card); padding:22px; margin-bottom:20px; }
+  .chart-box h4 { font-size:var(--fs-md); margin-bottom:4px; }
+  .chart-box .sub { color:var(--c-muted); font-size:var(--fs-sm); margin-bottom:20px; }
+  .chart-area { height:180px; border-radius:var(--r-sm); background:linear-gradient(180deg,var(--brand-50),transparent); display:flex; align-items:flex-end; gap:10px; padding:10px 8px 0; }
+  .bar-col { flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .bar-col .bar { width:100%; background:linear-gradient(180deg,var(--brand-400),var(--brand-600)); border-radius:5px 5px 0 0; }
+  .bar-col .lb { font-size:10px; color:var(--ink-400); }
+  .rank-row { display:flex; align-items:center; gap:12px; padding:11px 0; border-bottom:1px solid var(--c-border); font-size:var(--fs-sm); }
+  .rank-row:last-child { border-bottom:none; }
+  .rank-row .no { width:22px; height:22px; border-radius:6px; background:var(--brand-50); color:var(--brand-700); display:grid; place-items:center; font-size:var(--fs-xs); font-weight:800; flex-shrink:0; }
+  .rank-row .sp { flex:1; }
+  .rank-row .num { color:var(--c-muted); font-size:var(--fs-xs); }
+</style>
+</head>
+<body class="admin-page">
+
+<div class="admin-shell">
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">M</span> 墨记 · Blog <span class="muted" style="font-size:var(--fs-xs);font-weight:400">管理后台</span></a>
+    <nav class="nav-links"></nav>
+    <div class="nav-actions">
+      <span class="muted" style="font-size:var(--fs-sm)">管理员：墨白</span>
+      <a class="btn btn-outline btn-sm" href="index.html">返回前台</a>
+      <a class="btn btn-ghost btn-sm" href="login.html">退出</a>
+    </div>
+  </div>
+</header>
+
+<div class="admin-body">
+  <aside class="admin-side">
+    <div class="side-group">概览</div>
+    <a href="admin.html">仪表盘</a>
+    <div class="side-group">内容管理</div>
+    <a href="article-manage.html">文章管理</a>
+    <a href="category-manage.html">分类与标签</a>
+    <a href="resource-manage.html">资源管理</a>
+    
+    <div class="side-group">站点管理</div>
+    <a href="site-content.html">站点内容</a>
+    <a href="theme-settings.html">主题设置</a>
+    <div class="side-group">系统</div>
+    <a href="site-config.html">站点配置</a>
+    <a href="access-stats.html" class="active">访问统计</a>
+  </aside>
+
+  <div class="admin-main">
+    <div class="admin-top">
+      <div><h1>访问统计</h1><p class="muted" style="font-size:var(--fs-sm)">站点流量与内容表现数据</p></div>
+      <div class="top-actions"><select style="padding:8px 12px;border:1px solid var(--ink-200);border-radius:var(--r-md);font-size:var(--fs-sm)"><option>最近 7 天</option><option>最近 30 天</option><option>最近一年</option></select></div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card"><div class="s-label">今日访问 PV</div><div class="s-value">1,284</div><div class="s-trend">↑ 12% 较昨日</div></div>
+      <div class="stat-card"><div class="s-label">今日访客 UV</div><div class="s-value">486</div><div class="s-trend">↑ 8% 较昨日</div></div>
+      <div class="stat-card"><div class="s-label">平均停留</div><div class="s-value">3m 42s</div><div class="s-trend">↑ 5% 较昨日</div></div>
+      <div class="stat-card"><div class="s-label">累计访问</div><div class="s-value">12.8k</div><div class="s-trend">↑ 18% 本月</div></div>
+    </div>
+
+    <div class="chart-box">
+      <h4>访问趋势</h4>
+      <div class="sub">最近 7 天浏览量变化</div>
+      <div class="chart-area">
+        <div class="bar-col"><div class="bar" style="height:45%"></div><div class="lb">周一</div></div>
+        <div class="bar-col"><div class="bar" style="height:62%"></div><div class="lb">周二</div></div>
+        <div class="bar-col"><div class="bar" style="height:52%"></div><div class="lb">周三</div></div>
+        <div class="bar-col"><div class="bar" style="height:78%"></div><div class="lb">周四</div></div>
+        <div class="bar-col"><div class="bar" style="height:68%"></div><div class="lb">周五</div></div>
+        <div class="bar-col"><div class="bar" style="height:92%"></div><div class="lb">周六</div></div>
+        <div class="bar-col"><div class="bar" style="height:80%"></div><div class="lb">周日</div></div>
+      </div>
+    </div>
+
+    <div class="chart-box">
+      <h4>热门文章 TOP 5</h4>
+      <div class="sub">按浏览量排序</div>
+      <div class="rank-row"><span class="no">1</span><span class="sp">MySQL 索引设计与慢查询优化实战</span><span class="num">2,108 次</span></div>
+      <div class="rank-row"><span class="no">2</span><span class="sp">写博客三年，我学到了什么</span><span class="num">1,520 次</span></div>
+      <div class="rank-row"><span class="no">3</span><span class="sp">Spring Boot 3 实战：从零构建 RESTful API</span><span class="num">1,204 次</span></div>
+      <div class="rank-row"><span class="no">4</span><span class="sp">Vue3 + Vite 工程化最佳实践</span><span class="num">986 次</span></div>
+      <div class="rank-row"><span class="no">5</span><span class="sp">Docker + Nginx 一人服务器部署指南</span><span class="num">876 次</span></div>
+    </div>
+  </div>
+</div>
+</div>
+
+</body>
+</html>

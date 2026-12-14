@@ -1,0 +1,87 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: blog-server
+  profiles:
+    active: dev                     # 默认走 dev，生产用 --spring.profiles.active=prod 覆盖
+
+  # 文件上传限制：单个 200MB（视频壁纸上限），单次请求 210MB
+  servlet:
+    multipart:
+      max-file-size: 200MB
+      max-request-size: 210MB
+
+  # 数据源（HikariCP 为 Spring Boot 默认连接池）
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      connection-timeout: 30000
+
+  data:
+    redis:
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+          min-idle: 2
+
+  elasticsearch:
+    uris: http://localhost:9200
+    connection-timeout: 3s
+    socket-timeout: 10s
+
+  # 上传大小超限时抛出可读异常
+  web:
+    resources:
+      add-mappings: false           # 静态文件交给 Nginx，应用不处理
+
+# MyBatis-Plus 全局配置
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true        # 下划线字段自动映射驼峰属性
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl   # 开发期打印 SQL，生产关掉
+  global-config:
+    db-config:
+      id-type: auto                           # 主键自增
+      logic-delete-field: deleted             # 逻辑删除字段（0 未删 / 1 已删）
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  mapper-locations: classpath*:/mapper/**/*.xml   # 自定义 SQL 放这里
+
+# 业务自定义配置
+blog:
+  jwt:
+    secret: change-me-to-a-32-bytes-random-string-in-prod   # 生产用环境变量覆盖
+    expire-days: 7
+  storage:
+    type: local                     # local / oss / minio，第 8 章 StorageService 用它做分支
+    local-dir: ./upload             # 文件落盘根目录
+    public-prefix: /static          # 对外访问前缀，由 Nginx 映射
+  upload:
+    resource-max-mb: 100
+    image-max-mb: 20
+    video-max-mb: 200
+
+# 接口文档
+springdoc:
+  api-docs:
+    path: /v1/api-docs
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+logging:
+  level:
+    root: info
+    com.mobai.blog: debug                 # 自己的包开 debug，方便看流程
+    org.springframework.security: warn
