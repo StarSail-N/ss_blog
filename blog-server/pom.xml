@@ -25,6 +25,8 @@
         <jjwt.version>0.12.5</jjwt.version>
         <knife4j.version>4.4.0</knife4j.version>
         <thumbnailator.version>0.4.20</thumbnailator.version>
+        <!-- Lombok 需与 JDK 匹配：项目用 JDK 17（F:/Environment/BackEnd_Environment/OpenJDK/jdk-17）。
+             若误用 JDK 24，Lombok 会失效导致 getter/setter 全找不到——记得 IDEA 里也切到 JDK 17。 -->
         <lombok.version>1.18.38</lombok.version>
     </properties>
 
@@ -129,6 +131,21 @@
 
     <build>
         <plugins>
+            <!-- 显式声明注解处理器：规避 IDEA/JDK 环境切换时的 Lombok 时灵时不灵 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+
             <!-- 打可执行 Jar：java -jar blog-server.jar 直接跑 -->
             <plugin>
                 <groupId>org.springframework.boot</groupId>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.starsail.modules.article.mapper.ArticleMapper">
+
+    <!-- 列表查询结果映射：显式列出字段，绝不 select * -->
+    <resultMap id="ListVOMap" type="com.starsail.modules.article.vo.ArticleListVO">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="summary" property="summary"/>
+        <result column="cover" property="cover"/>
+        <result column="category_id" property="categoryId"/>
+        <result column="category_name" property="categoryName"/>
+        <result column="status" property="status"/>
+        <result column="is_top" property="isTop"/>
+        <result column="view_count" property="viewCount"/>
+        <result column="like_count" property="likeCount"/>
+        <result column="published_at" property="publishedAt"/>
+    </resultMap>
+
+    <!-- 分页列表：LEFT JOIN 分类拿名字，不查 content（longtext 很重） -->
+    <select id="selectPageVO" resultMap="ListVOMap">
+        SELECT a.id, a.title, a.summary, a.cover, a.category_id,
+        c.name AS category_name, a.status, a.is_top, a.view_count, a.like_count, a.published_at
+        FROM article a
+        LEFT JOIN category c ON c.id = a.category_id AND c.deleted = 0
+        WHERE a.deleted = 0
+        <if test="q.status != null">
+            AND a.status = #{q.status}
+        </if>
+        <if test="q.categoryId != null">
+            AND a.category_id = #{q.categoryId}
+        </if>
+        <if test="q.keyword != null and q.keyword != ''">
+            AND (a.title LIKE CONCAT('%', #{q.keyword}, '%')
+                 OR a.summary LIKE CONCAT('%', #{q.keyword}, '%'))
+        </if>
+        <if test="q.topOnly != null and q.topOnly">
+            AND a.is_top = 1
+        </if>
+        <!-- 按标签筛选：用 EXISTS 比 JOIN 更不容易产生重复行 -->
+        <if test="q.tagId != null">
+            AND EXISTS (
+            SELECT 1 FROM article_tag at
+            WHERE at.article_id = a.id AND at.tag_id = #{q.tagId}
+            )
+        </if>
+        ORDER BY a.is_top DESC, a.published_at DESC, a.id DESC
+    </select>
+
+    <select id="selectTagNames" resultType="java.lang.String">
+        SELECT t.name
+        FROM article_tag at
+                 JOIN tag t ON t.id = at.tag_id AND t.deleted = 0
+        WHERE at.article_id = #{articleId}
+        ORDER BY t.id
+    </select>
+
+    <select id="selectTagsByArticleIds" resultType="com.starsail.modules.article.mapper.ArticleMapper$ArticleTagRow">
+        SELECT at.article_id AS articleId, t.name AS tagName
+        FROM article_tag at
+        JOIN tag t ON t.id = at.tag_id AND t.deleted = 0
+        WHERE at.article_id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        ORDER BY t.id
+    </select>
+
+    <select id="selectPrev" resultMap="ListVOMap">
+        SELECT a.id, a.title, a.published_at
+        FROM article a
+        WHERE a.deleted = 0 AND a.status = 1
+          AND (a.published_at &lt; #{publishedAt}
+            OR (a.published_at = #{publishedAt} AND a.id &lt; #{id}))
+        ORDER BY a.published_at DESC, a.id DESC
+        LIMIT 1
+    </select>
+
+    <select id="selectNext" resultMap="ListVOMap">
+        SELECT a.id, a.title, a.published_at
+        FROM article a
+        WHERE a.deleted = 0 AND a.status = 1
+          AND (a.published_at &gt; #{publishedAt}
+            OR (a.published_at = #{publishedAt} AND a.id &gt; #{id}))
+        ORDER BY a.published_at ASC, a.id ASC
+        LIMIT 1
+    </select>
+
+    <!-- 归档：一次性取全部已发布文章的标题与时间，前端按年月分组。
+         个人博客文章量级小（几百篇），一次拉取比按年月多次请求更划算。 -->
+    <select id="selectArchive" resultMap="ListVOMap">
+        SELECT a.id, a.title, a.published_at
+        FROM article a
+        WHERE a.deleted = 0 AND a.status = 1 AND a.published_at IS NOT NULL
+        ORDER BY a.published_at DESC, a.id DESC
+    </select>
+
+    <!-- 点赞：数据库自增，避免"读-改-写"并发丢更新 -->
+    <update id="incrLike">
+        UPDATE article SET like_count = like_count + 1 WHERE id = #{id} AND deleted = 0
+    </update>
+
+    <!-- 阅读量回写：把 Redis 里攒的增量一次性加进数据库，delta 由定时任务算好传进来 -->
+    <update id="addViewCount">
+        UPDATE article SET view_count = view_count + #{delta} WHERE id = #{id}
+    </update>
+</mapper>

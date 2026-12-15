@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.starsail.modules.category.mapper.CategoryMapper">
+
+    <!--
+      重算分类文章数：
+      一条 UPDATE + JOIN 聚合，比「查出来再循环 update」快一个数量级。
+      IFNULL 保证没有文章的分类计数归零而不是变 NULL。
+    -->
+    <update id="recalculateArticleCount">
+        UPDATE category c
+        LEFT JOIN (
+            SELECT category_id, COUNT(*) AS cnt
+            FROM article
+            WHERE deleted = 0 AND status = 1 AND category_id IS NOT NULL
+            GROUP BY category_id
+        ) t ON t.category_id = c.id
+        SET c.article_count = IFNULL(t.cnt, 0)
+        WHERE c.deleted = 0
+    </update>
+
+</mapper>

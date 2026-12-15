@@ -1,0 +1,34 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "analysis": {
+      "filter": {
+        "zh_bigram": { "type": "cjk_bigram" }
+      },
+      "analyzer": {
+        "zh": {
+          "type": "custom",
+          "tokenizer": "standard",
+          "filter": ["zh_bigram", "lowercase"]
+        }
+      }
+    }
+  },
+  "mappings": {
+    "properties": {
+      "id":           { "type": "long" },
+      "title":        { "type": "text", "analyzer": "zh", "search_analyzer": "zh" },
+      "summary":      { "type": "text", "analyzer": "zh", "search_analyzer": "zh" },
+      "content":      { "type": "text", "analyzer": "zh", "search_analyzer": "zh" },
+      "cover":        { "type": "keyword", "index": false },
+      "categoryId":   { "type": "long" },
+      "categoryName": { "type": "keyword" },
+      "tags":         { "type": "keyword" },
+      "status":       { "type": "integer" },
+      "viewCount":    { "type": "long" },
+      "likeCount":    { "type": "long" },
+      "publishedAt":  { "type": "date", "format": "yyyy-MM-dd HH:mm:ss||strict_date_optional_time" }
+    }
+  }
+}

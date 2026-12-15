@@ -6,14 +6,19 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:smoke": "node scripts/smoke-test.cjs",
+    "test": "npm run build && node scripts/smoke-test.cjs"
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.2",
     "axios": "^1.22.0",
+    "dompurify": "^3.5.1",
     "echarts": "^6.1.0",
     "element-plus": "^2.14.9",
+    "markdown-it": "^15.0.3",
     "pinia": "^4.1.0",
+    "vditor": "^4.0.1",
     "vue": "^3.5.47",
     "vue-router": "^4.6.5"
   },
@@ -25,6 +30,7 @@
     "@vitejs/devtools-vite": "^0.9.2",
     "@vitejs/plugin-vue": "^6.1.1",
     "@vue/tsconfig": "^0.9.1",
+    "puppeteer-core": "^26.1.0",
     "sass": "^1.109.0",
     "typescript": "~6.0.3",
     "unplugin-auto-import": "^21.1.0",

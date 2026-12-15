@@ -1,10 +1,10 @@
 import { defineConfig } from 'vite'
+import { resolve } from 'node:path'
 import vue from '@vitejs/plugin-vue'
 
 import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
-import path from 'path'
 
 export default defineConfig({
   plugins: [
@@ -14,7 +14,8 @@ export default defineConfig({
     Components({ resolvers: [ElementPlusResolver()] })
   ],
   resolve: {
-    alias: { '@': path.resolve(__dirname, 'src') }   // @ 指向 src，导入路径更短
+    // @ 指向 src；用 import.meta.dirname（Node 20.11+）避免 Vite 8 native configLoader 的 __dirname 警告
+    alias: { '@': resolve(import.meta.dirname, 'src') }
   },
   server: {
     port: 5173,
@@ -31,15 +32,23 @@ export default defineConfig({
       }
     }
   },
+  // 预览生产构建时同样需要代理，否则 /api 会 404（用来看真实打包效果）
+  preview: {
+    port: 4173,
+    proxy: {
+      '/api': { target: 'http://localhost:8080', changeOrigin: true },
+      '/static': { target: 'http://localhost:8080', changeOrigin: true }
+    }
+  },
   build: {
     chunkSizeWarningLimit: 1500,
     rollupOptions: {
       output: {
         // 手动分包：ECharts、Element Plus 单独成块，公开站不加载后台代码
-        manualChunks: {
-          echarts: ['echarts'],
-          element: ['element-plus'],
-          editor: ['vditor']
+        manualChunks(id: string) {
+          if (id.includes('echarts') || id.includes('zrender')) return 'echarts'
+          if (id.includes('element-plus')) return 'element'
+          if (id.includes('vditor')) return 'editor'
         }
       }
     }

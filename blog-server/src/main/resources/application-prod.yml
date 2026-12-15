@@ -4,7 +4,7 @@ spring:
     # 全部走环境变量注入，绝不把密码写进仓库
     url: jdbc:mysql://${DB_HOST:mysql}:3306/blog?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
     username: ${DB_USER:root}
-    password: ${DB_PASSWORD:root123456}
+    password: ${DB_PASSWORD}          # 不设默认值：缺失就启动失败，好过用弱口令上线
   data:
     redis:
       host: ${REDIS_HOST:redis}
@@ -17,4 +17,4 @@ mybatis-plus:
 logging:
   level:
     root: info
-    com.mobai.blog: info
+    com.starsail: info
