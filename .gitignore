@@ -7,6 +7,8 @@ target/
 *.jar
 !.mvn/wrapper/maven-wrapper.jar
 cp.txt
+.workbuddy/
+docs/
 
 # ===== 运行期产物 =====
 *.log
@@ -28,6 +30,7 @@ blog-server/src/main/resources/application-dev.yml
 *.iml
 .vscode/
 !.vscode/extensions.json
+!Readme.txt
 
 # ===== 系统文件 =====
 .DS_Store
